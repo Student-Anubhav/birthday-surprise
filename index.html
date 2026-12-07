@@ -3,32 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Birthday Surprise!</title>
+  <title>Happy Birthday Kavya 💖</title>
+
+  <!-- I'm loading two Google fonts: Poppins for body text and Dancing Script for the romantic headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
+    /* I'm keeping all my colors in one place so I can tweak the theme easily */
+    :root {
+      --rose: #ff4d79;
+      --rose-dark: #d6336c;
+      --blush: #ffd6e0;
+      --gold: #ffd166;
+      --text: #4a2c3a;
     }
+
+    html, body { width: 100%; min-height: 100%; }
 
     body {
       font-family: 'Poppins', Arial, sans-serif;
-      background: linear-gradient(-45deg, #ffecd2, #fcb69f, #ff9a9e, #fad0c4);
+      background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ff9a9e, #fbc2eb, #fad0c4);
       background-size: 400% 400%;
-      animation: gradientShift 12s ease infinite;
-      color: #333;
+      animation: gradientShift 14s ease infinite;
+      color: var(--text);
       min-height: 100vh;
-      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       text-align: center;
       overflow-x: hidden;
       position: relative;
-      padding: 5vh 4vw 8vh;
+      padding: 5vh 4vw 10vh;
     }
 
     @keyframes gradientShift {
@@ -37,66 +46,86 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* ---------- floating background icons — poore page/width pe scattered, % based isliye har screen pe adjust ho jaate hai ---------- */
+    /* ---------- floating background icons (percent based, so they spread on every screen) ---------- */
     .bg-icon {
       position: fixed;
       pointer-events: none;
       z-index: 0;
-      animation: floatUpDown ease-in-out infinite;
       opacity: 0.85;
       user-select: none;
+      animation: floatUpDown ease-in-out infinite;
     }
 
     @keyframes floatUpDown {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-25px) rotate(5deg); }
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-26px) rotate(6deg); }
+    }
+
+    /* ---------- teddies, each with a slightly different size/speed so it feels natural ---------- */
+    .teddy {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+      animation: teddyWiggle ease-in-out infinite;
     }
 
     @keyframes teddyWiggle {
       0%, 100% { transform: rotate(-10deg) scale(1); }
-      50% { transform: rotate(10deg) scale(1.08); }
+      50% { transform: rotate(10deg) scale(1.1); }
     }
 
-    /* ---------- header ---------- */
+    /* ---------- heading ---------- */
     h1 {
-      font-size: clamp(1.7em, 5.5vw, 3.2em);
-      margin-bottom: 8px;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
-      animation: popIn 1s ease;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4em, 9vw, 4.6em);
+      line-height: 1.15;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #d6336c, #ff4d79, #ff8fa3, #d6336c);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: popIn 1s ease, shine 4s linear infinite;
       z-index: 2;
       max-width: 95%;
+      filter: drop-shadow(2px 3px 6px rgba(0,0,0,0.12));
     }
 
     @keyframes popIn {
       0% { transform: scale(0.5); opacity: 0; }
-      70% { transform: scale(1.1); }
+      70% { transform: scale(1.08); }
       100% { transform: scale(1); opacity: 1; }
     }
 
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
     .subtitle {
-      font-size: clamp(0.9em, 2.5vw, 1.15em);
-      opacity: 0.85;
-      margin-bottom: 20px;
+      font-size: clamp(0.95em, 2.5vw, 1.15em);
+      font-weight: 300;
+      margin-bottom: 18px;
       z-index: 2;
     }
 
-    /* ---------- CSS Cake 🎂 ---------- */
+    /* ---------- CSS cake ---------- */
     .cake-wrap {
       z-index: 2;
-      margin: 10px 0 25px;
+      margin: 10px 0 28px;
       animation: fadeSlideUp 1s ease forwards;
     }
 
     .cake {
-      width: clamp(120px, 25vw, 170px);
+      width: clamp(130px, 26vw, 180px);
       margin: 0 auto;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.18));
     }
 
     .candle {
       width: 8px;
       height: 28px;
-      background: #ff6b6b;
+      background: linear-gradient(#ff6b6b, #ff8fa3);
       margin: 0 auto;
       border-radius: 3px;
       position: relative;
@@ -105,24 +134,24 @@
     .flame {
       width: 10px;
       height: 16px;
-      background: radial-gradient(circle, #ffe66d, #ff9a00);
+      background: radial-gradient(circle, #fff3a0, #ff9a00);
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       position: absolute;
       top: -14px;
       left: -1px;
+      box-shadow: 0 0 14px 4px rgba(255, 190, 60, 0.6);
       animation: flicker 0.4s ease-in-out infinite alternate;
     }
 
     @keyframes flicker {
       0% { transform: scale(1) rotate(-3deg); opacity: 1; }
-      100% { transform: scale(1.15) rotate(3deg); opacity: 0.8; }
+      100% { transform: scale(1.15) rotate(3deg); opacity: 0.85; }
     }
 
     .cake-top {
       background: #ff8fa3;
       height: 28px;
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      position: relative;
       margin-top: 4px;
     }
 
@@ -138,7 +167,7 @@
       height: 45px;
       border: 3px solid #ffb38a;
       border-top: none;
-      border-radius: 0 0 10px 10px;
+      border-radius: 0 0 12px 12px;
     }
 
     .sprinkle {
@@ -146,71 +175,112 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      margin: 0 2px;
+      margin: 4px 3px 0;
     }
 
-    /* ---------- button ---------- */
+    /* ---------- button with a heartbeat effect ---------- */
     button {
-      background: linear-gradient(135deg, #4ecdc4, #45b7aa);
+      background: linear-gradient(135deg, #ff4d79, #d6336c);
       color: white;
       border: none;
-      padding: 15px 38px;
+      padding: 15px 40px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
       font-size: clamp(1em, 2.5vw, 1.2em);
       cursor: pointer;
-      border-radius: 30px;
-      box-shadow: 0 6px 15px rgba(78, 205, 196, 0.4);
+      border-radius: 40px;
+      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       z-index: 2;
-      /* content se gap yahi se control ho raha hai */
       margin-bottom: 60px;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.08); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
     }
 
     button:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 10px 20px rgba(78, 205, 196, 0.55);
+      transform: translateY(-3px) scale(1.07);
+      box-shadow: 0 12px 24px rgba(214, 51, 108, 0.55);
+      animation: none;
     }
 
-    button:active {
-      transform: translateY(0) scale(0.97);
-    }
+    button:active { transform: scale(0.96); }
 
-    /* ---------- main content card ---------- */
+    /* ---------- main letter card ---------- */
     .surprise {
       display: none;
       width: 100%;
-      max-width: 640px;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 22px;
-      padding: clamp(22px, 4.5vw, 36px);
-      box-shadow: 0 10px 35px rgba(0,0,0,0.18);
-      font-size: clamp(0.95em, 2.2vw, 1.1em);
-      line-height: 1.8;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: clamp(24px, 5vw, 42px);
+      box-shadow: 0 14px 40px rgba(214, 51, 108, 0.25);
+      font-size: clamp(0.95em, 2.2vw, 1.08em);
+      line-height: 1.9;
       text-align: left;
-      color: #444;
-      animation: fadeSlideUp 0.9s ease forwards;
       z-index: 2;
-      border: 1px solid rgba(255,255,255,0.5);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      position: relative;
     }
 
-    @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(40px); }
-      100% { opacity: 1; transform: translateY(0); }
+    .surprise p { margin: 16px 0; }
+
+    /* I'm hiding each line first, then my JS reveals them one by one with a delay */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8em, 6vw, 2.6em);
+      color: var(--rose-dark);
+      text-align: center;
+      line-height: 1.2;
     }
 
-    .surprise p { margin: 14px 0; }
-
-    /* ---------- teddies scattered — gudiya jagah jagah, alag size/speed se cute lage ---------- */
-    .teddy {
-      position: fixed;
-      z-index: 3;
-      animation: teddyWiggle ease-in-out infinite;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    .highlight-box {
+      background: rgba(255, 255, 255, 0.8);
+      border-left: 5px solid var(--rose);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
     }
 
-    /* ---------- falling icons ---------- */
+    .big-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5em, 5vw, 2.1em);
+      color: var(--rose-dark);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .signoff {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3em, 4.5vw, 1.8em);
+      color: var(--rose-dark);
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .divider {
+      text-align: center;
+      letter-spacing: 8px;
+      margin: 8px 0;
+      opacity: 0.8;
+    }
+
+    /* ---------- falling petals / hearts ---------- */
     .flower {
       position: fixed;
       top: -40px;
@@ -221,22 +291,14 @@
     }
 
     @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-      }
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
     }
 
     .confetti {
       position: fixed;
-      width: 10px;
-      height: 10px;
-      top: 50%;
-      left: 50%;
-      opacity: 1;
       pointer-events: none;
       z-index: 10;
-      border-radius: 2px;
+      font-size: 18px;
     }
 
     .video-container {
@@ -245,32 +307,16 @@
       height: 0;
       overflow: hidden;
       margin-top: 20px;
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
 
     .video-container iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 14px;
-    }
-
-    .highlight-box {
-      background: rgba(255, 255, 255, 0.75);
-      border-left: 4px solid #ff6b6b;
-      padding: 14px 18px;
-      border-radius: 10px;
-      margin: 18px 0;
-    }
-
-    .signoff {
-      font-style: italic;
-      color: #d1495b;
-      text-align: center;
-      margin-top: 20px;
+      border-radius: 16px;
     }
 
     /* ---------- responsive tweaks ---------- */
@@ -281,53 +327,43 @@
       button { margin-bottom: 45px; }
     }
 
-    @media (min-width: 768px) and (max-width: 1199px) {
-      .surprise { max-width: 620px; }
-    }
-
     @media (min-width: 1200px) {
-      .surprise { max-width: 700px; }
-      body { padding: 6vh 4vw 8vh; }
+      .surprise { max-width: 740px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- floating decorative icons — % positions hai isliye phone/laptop/Mac sab pe evenly spread rahenge -->
+  <!-- decorative floating icons, I used % positions so they look good on phone and laptop both -->
   <div class="bg-icon" style="top:8%; left:5%; font-size:2em; animation-duration:4s;">🎈</div>
   <div class="bg-icon" style="top:14%; left:88%; font-size:2.3em; animation-duration:5s;">🎈</div>
   <div class="bg-icon" style="top:34%; left:2%; font-size:1.8em; animation-duration:3.5s;">✨</div>
   <div class="bg-icon" style="top:58%; left:93%; font-size:1.6em; animation-duration:4.5s;">✨</div>
   <div class="bg-icon" style="top:78%; left:6%; font-size:2em; animation-duration:5s;">🎁</div>
-  <div class="bg-icon" style="top:4%; left:45%; font-size:1.7em; animation-duration:4s;">🎊</div>
+  <div class="bg-icon" style="top:4%; left:45%; font-size:1.7em; animation-duration:4s;">💖</div>
   <div class="bg-icon" style="top:88%; left:78%; font-size:2.1em; animation-duration:3.8s;">🎁</div>
   <div class="bg-icon" style="top:22%; left:50%; font-size:1.5em; animation-duration:4.2s;">⭐</div>
-  <div class="bg-icon" style="top:68%; left:38%; font-size:1.6em; animation-duration:4.8s;">🌟</div>
-  <div class="bg-icon" style="top:44%; left:10%; font-size:1.8em; animation-duration:3.6s;">🎉</div>
+  <div class="bg-icon" style="top:68%; left:38%; font-size:1.6em; animation-duration:4.8s;">💞</div>
+  <div class="bg-icon" style="top:44%; left:10%; font-size:1.8em; animation-duration:3.6s;">💕</div>
   <div class="bg-icon" style="top:10%; left:72%; font-size:1.9em; animation-duration:4.3s;">🎀</div>
-  <div class="bg-icon" style="top:50%; left:80%; font-size:1.7em; animation-duration:4.6s;">🌸</div>
-  <div class="bg-icon" style="top:30%; left:20%; font-size:1.6em; animation-duration:3.9s;">🌺</div>
+  <div class="bg-icon" style="top:50%; left:84%; font-size:1.7em; animation-duration:4.6s;">🌸</div>
+  <div class="bg-icon" style="top:30%; left:20%; font-size:1.6em; animation-duration:3.9s;">🌹</div>
 
-  <!-- teddy gudiya — jagah jagah scattered, sabki speed/size thodi alag rakhi hai taaki natural lage -->
-  <!-- teddy gudiya — ab bahut saari, jagah jagah scattered, alag alag size/speed se natural lagega -->
-<div class="teddy" style="top:6%; left:12%; font-size:2.1em; animation-duration:2.5s;">🧸</div>
-<div class="teddy" style="top:80%; left:15%; font-size:2em; animation-duration:2.4s;">👰</div>
-<div class="teddy" style="top:10%; left:78%; font-size:2.4em; animation-duration:3s;">🧸</div>
-<div class="teddy" style="top:50%; left:78%; font-size:2.4em; animation-duration:3s;">🧸</div>
-<div class="teddy" style="top:28%; left:8%; font-size:2.3em; animation-duration:3.1s;">🧸</div>
-<div class="teddy" style="top:32%; left:90%; font-size:2em; animation-duration:2.4s;">👰</div>
-<div class="teddy" style="top:48%; left:3%; font-size:2.4em; animation-duration:2.8s;">🧸</div>
+  <!-- teddies scattered around, a mix of sizes and speeds -->
+  <div class="teddy" style="top:6%; left:12%; font-size:2.1em; animation-duration:2.5s;">🧸</div>
+  <div class="teddy" style="top:80%; left:15%; font-size:2em; animation-duration:2.4s;">💝</div>
+  <div class="teddy" style="top:10%; left:78%; font-size:2.4em; animation-duration:3s;">🧸</div>
+  <div class="teddy" style="top:50%; left:78%; font-size:2.4em; animation-duration:3s;">🧸</div>
+  <div class="teddy" style="top:28%; left:8%; font-size:2.3em; animation-duration:3.1s;">🧸</div>
+  <div class="teddy" style="top:32%; left:90%; font-size:2em; animation-duration:2.4s;">💝</div>
+  <div class="teddy" style="top:48%; left:3%; font-size:2.4em; animation-duration:2.8s;">🧸</div>
+  <div class="teddy" style="bottom:2%; right:2%; font-size:clamp(2.8em, 8vw, 4.5em); animation-duration:2.4s;">🧸</div>
 
+  <h1>Happy Birthday Kavya! 🎂</h1>
+  <p class="subtitle">Ek chhota sa surprise tumhare liye... niche click karo 💌</p>
 
-
-<div class="teddy" style="bottom:2%; right:2%; font-size:clamp(2.8em, 8vw, 4.5em); animation-duration:2.4s;">🧸</div>
-
-
-  <h1>Happy Birthday Saumya! 🎂</h1>
-  <p class="subtitle">Please click on <b>Hii Saumya</b> for a small surprise...</p>
-
-  <!-- CSS cake — page load hote hi dikhega -->
+  <!-- cake shows up as soon as the page loads -->
   <div class="cake-wrap">
     <div class="candle"><div class="flame"></div></div>
     <div class="cake">
@@ -348,130 +384,145 @@
     </div>
   </div>
 
-  <button onclick="revealSurprise(event)">Hii Saumya</button>
+  <button onclick="revealSurprise(event)">Hii Kavya 💖</button>
 
   <div id="surprise" class="surprise">
-    <p>🎉 Happy Birthday, Saumya! 🎉</p>
 
-    <p>
-      There are some people who don't need to talk to you every day to leave
-      a good impression, and Saumya, I think you are one of those people. ❤️
+    <p class="reveal letter-title">Happy Birthday, Meri Jaan ❤️</p>
+    <p class="reveal divider">💖 💞 💟 💞 💖</p>
+
+    <p class="reveal">
+      Aaj tumhara birthday hai, aur main dil se thank you bolna chahta hoon ki
+      tum meri life ka hissa ho. Tum sirf ek special person nahi ho, tum meri
+      happiness, meri strength aur meri sabse beautiful feeling ho. 🌷🥰
     </p>
 
-    <p>
-      I really admire how you stay in your own space, focus on your studies 📚,
-      mind your own work, and keep moving towards your goals without getting
-      involved in unnecessary things. There's something really nice about that. ✨
+    <p class="reveal">
+      Tumhare saath har moment special lagta hai. Tumhari smile meri favorite hai,
+      tumhari voice mujhe sukoon deti hai, aur tumhara saath meri life ko complete
+      banata hai. Jab bhi main apne future ke baare mein sochta hoon, usmein tum
+      hamesha mere saath hoti ho. 🫂💕
     </p>
 
-    <p>
-      I may not know everything about you, but from whatever little I've seen
-      and whatever little we've talked about, you seem like a genuinely good
-      and kind-hearted person. 🌸
-    </p>
-
-    <div class="highlight-box">
-      So on your birthday, I just hope you get everything you're working for,
-      along with lots of happiness, success, peaceful days, and beautiful memories. 🤍
+    <div class="reveal highlight-box">
+      Main dua karta hoon ki tumhari life mein hamesha happiness, success, good
+      health aur endless love rahe. Tumhare saare dreams poore hon aur tum hamesha
+      aise hi smile karti raho, kyunki tumhari smile meri duniya roshan kar deti hai. 🌟💐
     </div>
 
-    <p>
-      Keep studying, keep growing, keep being yourself, and never lose the
-      simplicity that makes you who you are. 🌱
+    <p class="reveal">
+      Thank you for loving me, understanding me, aur har situation mein mera saath
+      dene ke liye. Main bahut lucky hoon ki meri life mein tum ho. 🥹💝
     </p>
 
-    <p>
-      And yeah, even though we don't talk that much, I'm genuinely glad
-      that I got to know you. 🫶🏻
+    <p class="reveal big-line">
+      Happy Birthday, My Love 🎂💟
     </p>
 
-    <p style="color: #00bd06; font-size: 20px; text-align:center;">
-      <strong>Happy Birthday, Saumya! 🎂❤️</strong>
+    <p class="reveal">
+      I love you more than words can ever explain. Tum meri life ka sabse beautiful
+      chapter ho, meri sabse pyari dua ho, aur meri har khushi ki wajah ho. Main har
+      din tumse aur zyada pyaar karta hoon. May God bless you with all the happiness
+      in the world. 🍀😇
     </p>
 
-    <p>I hope this year brings you lots of happiness and many reasons to smile. ✨</p>
+    <p class="reveal divider">🌹 🌹 🌹</p>
 
-    <p class="signoff">
-      Aaj ka din sirf tumhare liye hai,<br>
-      jitna tum muskurati ho, utni hi khushiyan tumhare saath ho. 🌷
+    <!-- my own extra lines added at the end -->
+    <p class="reveal">
+      Aur haan, ek chhota sa promise bhi: jab bhi tum thak jaogi, main tumhara
+      sahara banunga. Jab tum haso gi, main tumhari hansi ki wajah banunga. Aur jab
+      duniya bhaari lage, main tumhara ghar banunga. 🏡💞
     </p>
 
-    <div class="video-container" id="videoBox"></div>
+    <p class="reveal signoff">
+      Aaj ka din sirf tumhare liye hai, Kavya... <br>
+      Hamesha tumhara, hamesha tumhare saath. 🤍
+    </p>
 
-    <p>🌸 And here's another little poetry for you... ❤️</p>
+    <!-- these two video boxes get filled by my JS once the button is clicked -->
+    <div class="reveal video-container" id="videoBox"></div>
 
-    <div class="video-container" id="videoBox2"></div>
+    <p class="reveal" style="text-align:center;">🌸 Aur ye ek chhoti si poetry tumhare liye... ❤️</p>
+
+    <div class="reveal video-container" id="videoBox2"></div>
   </div>
 
   <script>
+    // I keep the YouTube video ids here so I can swap them easily later
+    const VIDEO_1 = "l27Z_b9Wi8I";
+    const VIDEO_2 = "cJyi9Q4mrtw";
+
     let flowerInterval;
+
+    function makeIframe(id, title) {
+      return `
+        <iframe
+          src="https://www.youtube.com/embed/${id}"
+          title="${title}"
+          frameborder="0"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>`;
+    }
 
     function revealSurprise(e) {
       const surprise = document.getElementById('surprise');
       surprise.style.display = 'block';
       surprise.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      const videoBox = document.getElementById('videoBox');
-      videoBox.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/l27Z_b9Wi8I"
-          title="YouTube video"
-          frameborder="0"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>`;
+      // I load the videos only after the click, so the page opens fast
+      document.getElementById('videoBox').innerHTML = makeIframe(VIDEO_1, "Surprise video");
+      document.getElementById('videoBox2').innerHTML = makeIframe(VIDEO_2, "Poetry video");
 
-      const videoBox2 = document.getElementById('videoBox2');
-      videoBox2.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/cJyi9Q4mrtw"
-          title="Second Poetry Video"
-          frameborder="0"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>`;
+      // I reveal every line one after another so it feels like a letter being read
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('show'), 400 + i * 700);
+      });
 
       burstConfetti(e.clientX, e.clientY);
 
+      // I start the falling petals only once, even if she clicks the button again
       if (!flowerInterval) {
         flowerInterval = setInterval(() => {
-          const icons = ['🌸', '🌺', '🌻', '🌷', '🌹', '🎈', '⭐', '🎉'];
+          const icons = ['🌸', '🌺', '🌷', '🌹', '💖', '💕', '⭐', '🎉', '🩷'];
           const flower = document.createElement('div');
           flower.className = 'flower';
           flower.textContent = icons[Math.floor(Math.random() * icons.length)];
           flower.style.left = Math.random() * 100 + 'vw';
           flower.style.animationDuration = (4 + Math.random() * 3) + 's';
-          flower.style.fontSize = (1.5 + Math.random()) + 'em';
+          flower.style.fontSize = (1.4 + Math.random()) + 'em';
           document.body.appendChild(flower);
           setTimeout(() => flower.remove(), 7000);
         }, 400);
       }
     }
 
+    // I made the confetti burst out as little hearts instead of plain squares
     function burstConfetti(x, y) {
-      const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a29bfe', '#fd79a8'];
-      for (let i = 0; i < 40; i++) {
+      const items = ['💖', '💕', '💗', '✨', '🌸', '🎉'];
+      for (let i = 0; i < 36; i++) {
         const piece = document.createElement('div');
         piece.className = 'confetti';
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.textContent = items[Math.floor(Math.random() * items.length)];
         piece.style.left = x + 'px';
         piece.style.top = y + 'px';
         document.body.appendChild(piece);
 
         const angle = Math.random() * 2 * Math.PI;
-        const distance = 100 + Math.random() * 150;
+        const distance = 100 + Math.random() * 180;
         const dx = Math.cos(angle) * distance;
         const dy = Math.sin(angle) * distance;
 
         piece.animate([
-          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-          { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+          { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720}deg) scale(1.4)`, opacity: 0 }
         ], {
-          duration: 1000 + Math.random() * 500,
+          duration: 1100 + Math.random() * 600,
           easing: 'ease-out'
         });
 
-        setTimeout(() => piece.remove(), 1500);
+        setTimeout(() => piece.remove(), 1800);
       }
     }
   </script>
